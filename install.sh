@@ -32,6 +32,12 @@ if ! locale -a | rg -Fxq 'en_US.utf8'; then
   sudo locale-gen
 fi
 
+timezone="America/Vancouver"
+if ! readlink -f /etc/localtime | rg -Fq "${timezone}"; then
+  echo "Setting timezone to ${timezone}."
+  sudo timedatectl set-timezone "${timezone}"
+fi
+
 # Stow configuration files.
 stow -d "home" -t "${HOME}" --no-folding --restow --adopt .
 stow -d "home_assume_unchanged" -t "${HOME}" --no-folding --restow --adopt .
