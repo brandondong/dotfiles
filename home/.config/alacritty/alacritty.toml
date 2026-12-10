@@ -1,5 +1,6 @@
 [terminal]
 shell = "fish"
+osc52 = "CopyPaste"
 
 [general]
 working_directory = "~"
