@@ -9,3 +9,7 @@ if ! command -v yay >/dev/null 2>&1; then
   makepkg -si --noconfirm --dir "${temp_yay_bin_path}"
   rm -rf "${temp_yay_bin_path}"
 fi
+
+if ! yay -Qq "$@" >/dev/null 2>&1; then
+  yay -Sa --needed --noconfirm "$@"
+fi

@@ -6,7 +6,7 @@ sudo pacman -Sy --needed archlinux-keyring
 sudo pacman -Su --noconfirm
 
 if command -v yay >/dev/null 2>&1; then
-  yay --aur
+  yay -Syua
 fi
 
 # See https://wiki.archlinux.org/title/Pacman#Cleaning_the_package_cache.
