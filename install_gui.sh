@@ -1,16 +1,21 @@
 #!/bin/sh
 set -e
 
-./pacman_install.sh \
-  alacritty \
-  kate \
-  gedit \
-  dolphin \
-  mpv \
-  ttf-fira-code \
-  noto-fonts \
-  noto-fonts-cjk \
-  wl-clipboard
+has_sudo_access=false
+./has_sudo_access.sh && has_sudo_access=true
+
+if ${has_sudo_access}; then
+  ./pacman_install.sh \
+    alacritty \
+    kate \
+    gedit \
+    dolphin \
+    mpv \
+    ttf-fira-code \
+    noto-fonts \
+    noto-fonts-cjk \
+    wl-clipboard
+fi
 
 clone_repo() {
   repo_path="../$1"
@@ -21,4 +26,6 @@ clone_repo() {
 clone_repo wallpapers
 clone_repo extensions
 
-./aur_install.sh google-chrome
+if ${has_sudo_access}; then
+  ./aur_install.sh google-chrome
+fi
